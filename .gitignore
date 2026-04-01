@@ -1,0 +1,7 @@
+/target
+**/*.rs.bk
+*.so
+*.d
+Cargo.lock
+.env
+/test-ledger

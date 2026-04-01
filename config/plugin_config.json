@@ -1,0 +1,4 @@
+{
+  "libpath": "/home/lord-mona/projects/web3/solana-geyser-grpc/target/release/libsolana_geyser_grpc.so",
+  "grpc_bind_addr": "127.0.0.1:10000"
+}

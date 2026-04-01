@@ -1,0 +1,65 @@
+syntax = "proto3";
+package geyser;
+
+service GeyserStream {
+  rpc Subscribe(SubscribeRequest) returns (stream GeyserEvent);
+}
+
+message SubscribeRequest {
+  repeated string program_filter   = 1;
+  bool            want_hotspot     = 3;
+  bool            want_slot_health = 4;
+  bool            want_accounts    = 5;
+}
+
+message GeyserEvent {
+  uint64 slot = 1;
+  oneof payload {
+    AccountUpdate account     = 2;
+    HotspotAlert  hotspot     = 4;
+    SlotHealth    slot_health = 5;
+  }
+}
+
+message AccountUpdate {
+  string pubkey        = 1;
+  string owner         = 2;
+  uint64 lamports      = 3;
+  bytes  data          = 4;
+  uint64 write_version = 5;
+  bool   executable    = 6;
+}
+
+enum HotspotLevel {
+  WARM     = 0;
+  HOT      = 1;
+  CRITICAL = 2;
+}
+
+message HotspotAlert {
+  string       pubkey                = 1;
+  string       owner                 = 2;
+  uint32       writes_last_10_slots  = 3;
+  uint32       writes_last_100_slots = 4;
+  int32        level                 = 5;
+  uint64       slot                  = 6;
+}
+
+enum SlotStatus {
+  PROCESSED = 0;
+  CONFIRMED = 1;
+  ROOTED    = 2;
+}
+
+message SlotHealth {
+  uint64 slot                 = 1;
+  uint64 confirmation_time_ms = 2;
+  bool   is_fork              = 3;
+  string parent_hash          = 4;
+  uint32 transaction_count    = 5;
+  uint64 total_fees_lamports  = 6;
+  float  block_fullness_pct   = 7;
+  uint64 compute_units_used   = 8;
+  uint64 compute_units_max    = 9;
+  int32  status               = 10;
+}
